@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Registro — Arte sin límites</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+  
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --white: #ffffff; --black: #000000;
+      --gray-50: #f8f8f8; --gray-200: #e0e0e0; --gray-400: #999999; --gray-600: #666666;
+      --font: 'Inter', sans-serif; --nav-h: 64px;
+    }
+
+    body { background: var(--gray-50); color: var(--black); font-family: var(--font); font-size: 16px; min-height: 100vh; overflow-x: hidden; }
+    nav { position: fixed; top: 0; left: 0; right: 0; height: var(--nav-h); background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--gray-200); z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 0 2rem; }
+    .nav-logo { font-size: 1.1rem; font-weight: 900; color: var(--black); text-decoration: none; letter-spacing: -0.5px; }
+    .btn-back-mobile { display: none; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: 700; color: var(--gray-600); text-decoration: none; }
+
+    .page { min-height: 100vh; padding-top: var(--nav-h); display: grid; grid-template-columns: 1.2fr 1fr; }
+    .panel-left { position: relative; background: #111; color: var(--white); padding: 4rem; display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    .panel-bg { position: absolute; inset: 0; background: url('https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?q=80&w=2000&auto=format&fit=crop') center/cover no-repeat; opacity: 0.5; filter: saturate(1.4) brightness(0.7); }
+    .panel-content { position: relative; z-index: 2; }
+    .panel-title { font-size: 3.5rem; font-weight: 900; line-height: 1; letter-spacing: -2px; }
+
+    .panel-right { display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .form-card { background: var(--white); border: 1px solid var(--gray-200); border-radius: 28px; padding: 2.5rem; width: 100%; max-width: 420px; box-shadow: 0 25px 50px rgba(0,0,0,0.05); }
+    .form-card h2 { font-size: 1.7rem; font-weight: 900; margin-bottom: 0.5rem; }
+    
+    /* BOTÓN GOOGLE CÁPSULA - SOLUCIÓN DEFINITIVA */
+    .btn-google-capsule {
+      width: 100%; display: flex; align-items: center; background-color: #1a1a1a; 
+      border: none; border-radius: 50px; padding: 6px; cursor: pointer; 
+      transition: all 0.3s ease; margin: 1.5rem 0;
+    }
+    .btn-google-capsule:hover { background-color: #000; transform: translateY(-2px); }
+    
+    .google-icon-wrapper { 
+      width: 38px; height: 38px; background: white; border-radius: 50%; 
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .google-icon-wrapper img { 
+      width: 20px; height: 20px; display: block;
+    }
+    
+    .btn-text { color: white; font-size: 0.95rem; font-weight: 700; flex-grow: 1; text-align: center; padding-right: 38px; }
+
+    .form-divider { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .form-divider span { flex: 1; height: 1px; background: var(--gray-200); }
+    .form-divider p { font-size: 0.7rem; color: var(--gray-400); font-weight: 800; text-transform: uppercase; }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.2rem; }
+    .form-group label { font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--gray-600); }
+    .form-group input { background: var(--gray-50); border: 2px solid transparent; border-radius: 12px; padding: 1rem; font-weight: 500; transition: 0.2s; width: 100%; }
+    .form-group input:focus { border-color: var(--black); background: white; outline: none; }
+
+    .form-submit { width: 100%; background: var(--black); color: var(--white); font-weight: 800; padding: 1.1rem; border: none; border-radius: 14px; cursor: pointer; transition: 0.2s; }
+
+    #formSuccess { display: none; text-align: center; }
+    #formSuccess.show { display: block; }
+
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; }
+      .panel-left { height: 220px; padding: 2rem; }
+      .btn-back-mobile { display: flex; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="nav-logo">PICKTOR&nbsp;</a>
+  <a href="index.html" class="btn-back-mobile">Retroceder</a>
+</nav>
+
+<div class="page">
+  <div class="panel-left">
+    <div class="panel-bg"></div>
+    <div class="panel-content">
+      <h1 class="panel-title">Inspiración<br>sin fronteras.</h1>
+    </div>
+  </div>
+
+  <div class="panel-right">
+    <div class="form-wrap">
+      <div class="form-card">
+        <div id="formFields">
+          <h2>Registro</h2>
+          <p style="color: #666; font-size: 0.85rem; margin-bottom: 1rem;">Bienvenido a la nueva era del diseño.</p>
+
+          <button type="button" class="btn-google-capsule" id="btnGoogle">
+            <div class="google-icon-wrapper">
+              <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0OCA0OCIgd2lkdGg9IjQ4IiBoZWlnaHQ9IjQ4Ij48cGF0aCBmaWxsPSIjRkZDOTBFIiBkPSJNMzguMTcgMjQuNDVjMC0xLjI3LS4xLTInIDU0LS4zMS0yLjg1SDI0djUuNDBoNy45N2MtLjMzIDEuODktMS40MSAzLjQ3LTMuMDQgNC41NnYzLjc4aDQuOTFjMi44Ny0yLjYzIDQuNTMtNi41IDQuNTMtMTEuMDloLTAuMDZ6Ii8+PHBhdGggZmlsbD0iIzNGNTEyNSIgZD0iTTI0IDQ4YyA2LjQ4IDAgMTEuOTEtMi4xNSAxNS44Ny01Ljg0bC00LjkxLTMuNzhjLTEuMzYuOTEtMy4xMSAxLjQ2LTQuOTYgMS40Ni0zLjgxIDAtNy4wMy0yLjU3LTguMTgtNi4wMkg2LjA2djMuODJDMTAuMDUgNDUuNTMgMTYuNTYgNDggMjQgNDh6Ii8+PHBhdGggZmlsbD0iI0ZGRUIzQiIgZD0iTTE1LjgyIDI4Ljc2Yy0uNDEtMS4yNS0uNjUtMi41Ny0uNjUtMy45N3MuMjQtMi43Mi42NS0zLjk3di0zLjgySDYuMDZjLTEuMjkgMi41Ny0yLjAzIDUuNDYtMi4wMyA4LjUxczIuMzIgNy43MyAzLjUxIDEwLjI2bC0wLjAxLTAuMDF6Ii8+PHBhdGggZmlsbD0iI0Y0NDMzNiIgZD0iTTI0IDkuNTVjMy41MyAwIDYuNzEgMS4yMSA5LjIxIDMuNTRsNi45MS02LjkxQzM1Ljg5IDIuMTUgMzAuNDggMCAyNCAwIDE2LjU2IDAgMTAuMDUgNC40NyA2LjA2IDExLjc0bDUuMTEgMy44MmMxLjE1LTMuNDUgNC4zNy02LjAxIDguMTgtNi4wMXoiLz48L3N2Zz4=" alt="Google">
+            </div>
+            <span class="btn-text">Continuar con Google</span>
+          </button>
+
+          <div class="form-divider">
+            <span></span><p>O manualmente</p><span></span>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+            <div class="form-group"><label>Nombre</label><input type="text" id="f-nombre" /></div>
+            <div class="form-group"><label>Apellidos</label><input type="text" id="f-apellido" /></div>
+          </div>
+          <div class="form-group"><label>Email</label><input type="email" id="f-email" /></div>
+
+          <button class="form-submit" onclick="handleSubmit()">Registrarme</button>
+        </div>
+
+        <div id="formSuccess">
+          <h3>¡Bienvenido!</h3>
+          <p>Tu acceso ha sido verificado.</p>
+          <a href="galeria.html" style="text-decoration: none; background: #000; color: #fff; padding: 12px 24px; border-radius: 10px; display: inline-block; margin-top: 20px;">Ir a la galería</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+  import { getAuth, signInWithPopup, GoogleAuthProvider } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyAF1CH_pINv8llPTUo2FJ5niwfijm-mvh0",
+    authDomain: "picktor-30934.firebaseapp.com",
+    projectId: "picktor-30934",
+    storageBucket: "picktor-30934.firebasestorage.app",
+    messagingSenderId: "946564200619",
+    appId: "1:946564200619:web:95185c7a43d48c5a209fee",
+    measurementId: "G-JW22QW12HN"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const provider = new GoogleAuthProvider();
+
+  document.getElementById('btnGoogle').addEventListener('click', async () => {
+    try {
+      const result = await signInWithPopup(auth, provider);
+      const user = result.user;
+      const partes = user.displayName ? user.displayName.split(' ') : ["", ""];
+      document.getElementById('f-nombre').value = partes[0] || "";
+      document.getElementById('f-apellido').value = partes.slice(1).join(' ') || "";
+      document.getElementById('f-email').value = user.email || "";
+    } catch (error) {
+      console.error(error);
+    }
+  });
+</script>
+
+<script>
+  function handleSubmit() {
+    if(!document.getElementById('f-nombre').value) return alert("Completa tus datos");
+    document.getElementById('formFields').style.display = 'none';
+    document.getElementById('formSuccess').classList.add('show');
+  }
+</script>
+
+</body>
+</html>
